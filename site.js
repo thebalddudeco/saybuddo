@@ -1,21 +1,24 @@
 const packages = [
   {
-    title: "Beginner English",
-    level: "Starting out",
-    description: "Friendly practice to help you get comfortable using English.",
-    url: ""
+    title: "Individual online lesson",
+    level: "One lesson at a time",
+    description: "Choose a 50-minute lesson for $25 or a 90-minute lesson for $45. A live, one-to-one session shaped around your goals.",
+    button: "View lesson options",
+    url: "https://theschmutz.gumroad.com/l/saybuddo-english-lesson"
   },
   {
-    title: "Intermediate English",
-    level: "Building confidence",
-    description: "Supportive conversation practice for sharing ideas with more ease.",
-    url: ""
+    title: "5 × 50-minute lessons",
+    level: "Monthly lesson plan",
+    description: "Five private 50-minute online English lessons each month. $125 per month, billed monthly.",
+    button: "Choose this plan",
+    url: "https://theschmutz.gumroad.com/l/saybuddo-5x50-monthly"
   },
   {
-    title: "Advanced English",
-    level: "Ready for more",
-    description: "Personal English practice shaped around the goals you want to reach.",
-    url: ""
+    title: "5 × 90-minute lessons",
+    level: "Monthly lesson plan",
+    description: "Five private 90-minute online English lessons each month. $225 per month, billed monthly.",
+    button: "Choose this plan",
+    url: "https://theschmutz.gumroad.com/l/saybuddo-5x90-monthly"
   }
 ];
 
@@ -37,7 +40,7 @@ for (const item of packages) {
 
   const button = document.createElement("a");
   button.className = "button package-button";
-  button.textContent = item.url ? "View on Gumroad" : "Gumroad link coming soon";
+  button.textContent = item.button || "View on Gumroad";
 
   if (item.url) {
     button.href = item.url;
