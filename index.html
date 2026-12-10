@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Modak&family=Open+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=mp4-frame-20261210">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=play_circle,play_pause">
+  <link rel="stylesheet" href="styles.css?v=video-play-control-20261210">
 </head>
 <body>
   <header class="site-header">
@@ -86,10 +87,13 @@
         <figure class="about-portrait">
           <div class="about-video">
             <div class="about-video-window">
-              <video controls playsinline preload="metadata" aria-label="Introduction video from Justin">
+              <video id="justin-intro-video" controls playsinline preload="metadata" aria-label="Introduction video from Justin">
                 <source src="assets/justin-intro.mp4" type="video/mp4">
                 Your browser does not support embedded video.
               </video>
+              <button class="video-toggle" type="button" aria-label="Play introduction video" aria-controls="justin-intro-video">
+                <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+              </button>
             </div>
             <img class="about-video-frame" src="assets/video-frame.svg" alt="" aria-hidden="true">
           </div>
@@ -166,7 +170,7 @@
     <p>Playful English lessons for every learner.</p>
     <span>© <span id="year"></span> SayBuddo</span>
   </footer>
-  <script src="site.js?v=6b7bf42"></script>
+  <script src="site.js?v=video-play-control-20261210"></script>
 </body>
 </html>
 

@@ -56,3 +56,33 @@ for (const item of packages) {
 }
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const introVideo = document.querySelector("#justin-intro-video");
+const videoToggle = document.querySelector(".video-toggle");
+
+if (introVideo && videoToggle) {
+  const icon = videoToggle.querySelector(".material-symbols-outlined");
+
+  const syncVideoToggle = () => {
+    const isPlaying = !introVideo.paused && !introVideo.ended;
+    icon.textContent = isPlaying ? "play_pause" : "play_circle";
+    videoToggle.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} introduction video`);
+  };
+
+  videoToggle.addEventListener("click", async () => {
+    if (introVideo.paused || introVideo.ended) {
+      try {
+        await introVideo.play();
+      } catch {
+        syncVideoToggle();
+      }
+    } else {
+      introVideo.pause();
+    }
+  });
+
+  introVideo.addEventListener("play", syncVideoToggle);
+  introVideo.addEventListener("pause", syncVideoToggle);
+  introVideo.addEventListener("ended", syncVideoToggle);
+  syncVideoToggle();
+}
