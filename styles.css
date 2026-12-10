@@ -69,6 +69,10 @@ h1 em { color: var(--purple); font-style: normal; }
 .about-layout { min-height: 520px; padding-block: 74px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 75px; align-items: center; }
 .about-portrait { width: min(100%, 420px); margin: 0 auto; }
 .about-portrait img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: transparent; }
+.about-video { position: relative; width: 100%; aspect-ratio: 1900 / 2233; }
+.about-video-window { position: absolute; top: 3.135%; left: 3.684%; width: 83.421%; height: 78.91%; overflow: hidden; background: #201d21; }
+.about-video-window iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.about-portrait img.about-video-frame { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .about-portrait figcaption { padding: 15px 8px 0; text-align: center; font-size: 13px; font-weight: 800; }
 .about-copy h2 { max-width: 690px; }
 .about-copy p:not(.eyebrow) { max-width: 620px; font-size: 15px; line-height: 1.7; }
