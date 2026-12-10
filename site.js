@@ -57,6 +57,17 @@ for (const item of packages) {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+document.querySelectorAll("[data-scroll-target]").forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.getElementById(link.dataset.scrollTarget);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+  });
+});
+
 const introVideo = document.querySelector("#justin-intro-video");
 const videoToggle = document.querySelector(".video-toggle");
 
