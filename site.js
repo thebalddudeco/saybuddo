@@ -67,6 +67,7 @@ if (introVideo && videoToggle) {
     const isPlaying = !introVideo.paused && !introVideo.ended;
     icon.textContent = isPlaying ? "play_pause" : "play_circle";
     videoToggle.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} introduction video`);
+    videoToggle.hidden = isPlaying;
   };
 
   videoToggle.addEventListener("click", async () => {
